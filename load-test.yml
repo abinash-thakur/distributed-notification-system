@@ -1,0 +1,22 @@
+config:
+  target: 'http://localhost:3000'
+  phases:
+    - duration: 60
+      arrivalRate: 10  # 10 requests per second for 1 minute
+    - duration: 120
+      arrivalRate: 50  # Ramp up to 50 rps
+  defaults:
+    headers:
+      Content-Type: 'application/json'
+
+scenarios:
+  - name: 'Send notification'
+    weight: 100
+    request:
+      url: '/notifications/send'
+      method: 'POST'
+      json:
+        userId: 'test-user-{{ $randomInt }}'
+        channels: ['email', 'sms']
+        message: 'Test notification {{ $randomInt }}'
+        priority: 'high'
